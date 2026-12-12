@@ -1,22 +1,50 @@
-# scratch-render-fonts
+# @sailfish/fonts
 
-Fonts for Scratch SVG rendering
+Fonts for Sailfish SVG rendering. The woff2 files are shipped as Vite assets and
+loaded into `@font-face` rules at runtime.
 
-[![CI/CD](https://github.com/scratchfoundation/scratch-render-fonts/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/scratchfoundation/scratch-render-fonts/actions/workflows/ci-cd.yml)
+## Usage
 
-## Committing
+```js
+import {loadFonts} from '@sailfish/fonts';
 
-This project uses [semantic release](https://github.com/semantic-release/semantic-release) to ensure version bumps
-follow semver so that projects depending on it don't break unexpectedly.
-
-In order to automatically determine version updates, semantic release expects commit messages to follow the
-[conventional-changelog](https://github.com/bcoe/conventional-changelog-standard/blob/master/convention.md)
-specification.
-
-Use the [commitizen CLI](https://github.com/commitizen/cz-cli) to make commits formatted in this way:
-
-```bash
-npm install -g commitizen
+// Fetches the fonts, injects `@font-face` rules and waits until they are ready
+// to be measured. Call this once before rendering text.
+await loadFonts();
 ```
 
-Now you're ready to make commits using `git cz`.
+The package publishes TypeScript sources and resolves its fonts with Vite asset
+queries (`?url`), so it must be consumed through a Vite-based bundler (or a
+bundler with equivalent asset query support).
+
+- `FONT_SOURCES`: immutable map of font family name to asset URL
+- `FONTS`: map of font family name to the generated `@font-face` CSS rule
+- `loadFonts()`: load and register the bundled fonts
+- default export `getFonts()`: returns the same `FONTS` object
+- `FontName`: union of the bundled font family names
+
+## Fonts
+
+| Family | File |
+| --- | --- |
+| Sans Serif | `NotoSans-Medium.woff2` |
+| Serif | `SourceSerifPro-Regular.woff2` |
+| Handwriting | `handlee-regular.woff2` |
+| Marker | `Knewave.woff2` |
+| Curly | `Griffy-Regular.woff2` |
+| Pixel | `Grand9K-Pixel.woff2` |
+| Scratch | `ScratchSavers_b2.woff2` |
+
+## Development
+
+```bash
+bun install
+bun run typecheck
+bun run test
+bun run lint
+```
+
+## License
+
+The fonts are licensed under the SIL Open Font License, see [OFL.txt](OFL.txt).
+The package code is MIT licensed, see [LICENSE.txt](LICENSE.txt).

@@ -5,9 +5,5 @@
 /node_modules
 npm-*
 
-# Build
-dist/*
-
-# Editors
-/#*
-*~
+# Testing
+/coverage
