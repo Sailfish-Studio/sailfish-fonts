@@ -13,30 +13,21 @@
     "build": "vite build",
     "clean": "rimraf ./dist",
     "lint": "eslint .",
-    "test": "npm run build",
-    "watch": "webpack --progress --watch"
+    "test": "npm run build"
   },
   "config": {
     "commitizen": {
       "path": "cz-conventional-changelog"
     }
   },
-  "dependencies": {
-    "base64-loader": "1.0.0"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "babel-core": "6.26.3",
-    "babel-eslint": "^8.1.2",
-    "babel-loader": "7.1.5",
-    "babel-preset-env": "1.7.0",
     "eslint": "^4.14.0",
     "eslint-config-scratch": "^5.0.0",
     "json": "^10.0.0",
     "lodash.defaultsdeep": "4.6.1",
-    "rimraf": "^2.6.1",
-    "webpack": "^4.43.0",
-    "webpack-cli": "^3.3.11",
     "vite": "^8.4.2"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.4.5",
+  "type": "module"
 }
